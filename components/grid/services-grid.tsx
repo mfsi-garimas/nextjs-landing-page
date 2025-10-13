@@ -13,11 +13,11 @@ export default function ServicesGrid({services}: ServicesGridProps) {
             <>
             {services.map((service)=> (
                 <div className="col-12 col-md-6 col-lg-3 d-flex" key={service.id}>
-                    <div className="card-item bg-mvp">
+                    <div className="card-item bg-mvp d-flex flex-column">
                         <span className="tag">Our Services</span>
                         <h4>{service.title}</h4>
                         <p>{service.summary}</p>
-                        <Link href="/#contact" className="btn mt-4">Talk to a Product Expert →</Link>
+                        <Link href="/#contact" className="btn talk-to-expert">Talk to a Product Expert →</Link>
                     </div>
                 </div>
             ))}

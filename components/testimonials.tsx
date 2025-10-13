@@ -9,7 +9,7 @@ export default async function Testimonials() {
         return chunks;
     }
     const data = await getAll()
-    const slides = chunkArray(data, 3); 
+    const slides = chunkArray(data, 4); 
     return (
         <section className="testimonials-section container-fluid" id="testimonials">
             <div className="row">
@@ -27,60 +27,40 @@ export default async function Testimonials() {
             </div>
             </div>
 
-            <div id="testimonialCarousel" className="carousel slide" data-bs-ride="carousel">
-      <div className="carousel-inner">
-        {slides.map((group, slideIndex) => (
-          <div
-            className={`carousel-item ${slideIndex === 0 ? 'active' : ''}`}
-            key={slideIndex}
-          >
-            <div className="row">
-              {group.map((testimonial, index) => (
-                <div className={`col-12 col-md-4 ${index === 0 ? '' : 'd-none d-md-block'}`} key={index}>
-                  <div className="testimonial-card">
-                    <span className="quote-icon">“</span>
-                    <p>{testimonial.message}</p>
-                    <div className="client-info">
-                      <div className="client-details">
-                        <h5>{testimonial.name}</h5>
-                        <p>{testimonial.company}</p>
-                      </div>
-                      <Image
-                        src={testimonial.clientLogo}
-                        alt={`${testimonial.company} Logo`}
-                        className="client-logo"
-                        width={100}
-                        height={40}
-                      />
+            <div id="testimonialCarousel" className="carousel slide" data-bs-ride="carousel" data-bs-wrap="true" data-bs-interval="3000">
+              <div className="carousel-inner">
+                {slides.map((group, slideIndex) => (
+                  <div
+                    className={`carousel-item ${slideIndex === 0 ? 'active' : ''}`}
+                    key={slideIndex}
+                  >
+                    <div className="row">
+                      {group.map((testimonial, index) => (
+                        <div className={`col-12 col-md-3 ${index === 0 ? '' : 'd-none d-md-block'}`} key={index}>
+                          <div className="testimonial-card">
+                            <span className="quote-icon">“</span>
+                            <p><b>{testimonial.message}</b></p>
+                            <div className="client-info">
+                              <div className="client-details">
+                                <h5>{testimonial.name}</h5>
+                                <p>{testimonial.company}</p>
+                              </div>
+                              <Image
+                                src={testimonial.clientLogo}
+                                alt={`${testimonial.company} Logo`}
+                                className="client-logo"
+                                width={100}
+                                height={40}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Carousel controls */}
-      <button
-        className="carousel-control-prev"
-        type="button"
-        data-bs-target="#testimonialCarousel"
-        data-bs-slide="prev"
-      >
-        <span className="carousel-control-prev-icon" aria-hidden="true" />
-        <span className="visually-hidden">Previous</span>
-      </button>
-      <button
-        className="carousel-control-next"
-        type="button"
-        data-bs-target="#testimonialCarousel"
-        data-bs-slide="next"
-      >
-        <span className="carousel-control-next-icon" aria-hidden="true" />
-        <span className="visually-hidden">Next</span>
-      </button>
-    </div>
         </section>
     )
 }

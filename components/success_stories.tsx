@@ -9,15 +9,14 @@ export default async function SuccessStories() {
     return (
         <section className="success-stories container-fluid" id="success-stories">
             <div className="row">
-                <div className="col-12 col-lg-4 text-content">
-                    <h2>SUCCESS STORIES</h2>
-                    <p>
-                    Dummy ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.
-                    </p>
-                </div>
-
-                <div className="col-12 col-lg-8">
+                <div className="col-12 col-lg-12">
                     <div className="row">
+                        <div className="col-12 col-md-4 mb-4 text-content">
+                            <h2>SUCCESS STORIES</h2>
+                            <p>
+                            Dummy ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.
+                            </p>
+                        </div>
                        <Suspense fallback={<p className="loading">Fetching success stories...</p>}>
                             <StoryData />
                         </Suspense> 

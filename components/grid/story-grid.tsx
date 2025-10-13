@@ -18,7 +18,7 @@ export default function StoryGrid({stories}: GridProps) {
     return (
             <>
             {stories.map((story)=> (
-                    <div className="col-12 col-md-6 mb-4 story-grid" key={story.id}>
+                    <div className="col-12 col-md-4 mb-4 story-grid" key={story.id}>
                         <Link href={`/stories/${story.slug}`}>
                             <div className="project-card">
                                 <div className="position-relative">
