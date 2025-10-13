@@ -21,6 +21,8 @@ export async function GET(req: Request) {
         `services ${_page}-${rangeEnd}/${total}`
     );
 
+    response.headers.set('Cache-Control', 'no-store');
+
     return response;
 }
 
